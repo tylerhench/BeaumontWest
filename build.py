@@ -1330,8 +1330,17 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .head--wide{max-width:none}
 .hero h1 .h1-2{display:block}
 .hero h1,.hero h1 .h1-2{text-wrap:balance}
-.hp-qw{text-align:center;margin:22px 0 0;color:rgba(253,240,220,.85);font-size:clamp(17px,1.35vw,19px)}
-.hp-qw a{color:var(--cream);text-decoration:none;border-bottom:1.5px solid var(--peach);padding-bottom:1px}
+/* Three ways to start */
+.w-sub{font-family:var(--display);font-weight:600;font-size:14px;color:var(--teal);text-decoration:none;border-bottom:1.5px solid var(--coral);padding-bottom:1px}
+.w-links{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
+.hp-pk .w-links .card__link{margin-top:0;padding-top:0}
+.w-sub--card{font-size:13.5px;color:var(--teal-mid)}
+.w-pk{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+.w-pk a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-decoration:none;padding:10px 14px;border-radius:10px;background:var(--paper);border:1.5px solid rgba(27,69,82,.14)}
+.w-pk a:hover{border-color:var(--coral)}
+.w-pk a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.w-pk b{font-family:var(--display);font-weight:600;color:var(--teal);font-size:17px}
+.w-pk span{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid)}
 .demo-band + .check,.demo-band + .section{border-top:1px solid var(--rule)}
 .demo-band .dtabs button{border-color:rgba(27,69,82,.28);color:var(--teal)}
 .demo-band .dtabs button small{color:var(--teal-mid)}
@@ -1522,7 +1531,8 @@ JS = r"""
       upd();
     }
   }
-  var pre={'call':'want-call','question':'want-question'}[new URLSearchParams(location.search).get('want')]||(new URLSearchParams(location.search).get('package')?'want-start':null);
+  if(location.hash){var dh=document.getElementById(location.hash.slice(1));if(dh&&dh.tagName==='DETAILS')dh.open=true;}
+  var pre={'call':'want-call','question':'want-question','audit':'want-audit'}[new URLSearchParams(location.search).get('want')]||(new URLSearchParams(location.search).get('package')?'want-start':null);
   if(pre){var w=document.getElementById(pre);if(w)w.checked=true;}
   var f=document.getElementById('projectform');
   if(f){f.addEventListener('submit',function(ev){
@@ -1916,7 +1926,7 @@ JS = r"""
           return '<li><span class="ck-chip '+esc(it.s)+'">'+LABEL[it.s]+'</span><span class="ck-t">'+esc(it.t)+'</span><p class="ck-d">'+esc(it.d)+'</p></li>';
         }).join('');
         acReco.innerHTML='<span class="eyebrow">Best fit</span><strong>'+esc(report.pk)+'</strong><p>'+esc(report.why)+'</p>';
-        $('ac-next-text').textContent='Want help fixing these'+who+'? Book a call and we’ll walk through it together. Either way, we’ll email a short fix plan to '+f.email+' within two business days: what to fix first, what each fix involves, and which package covers it.';
+        $('ac-next-text').textContent='Want a full plan for fixing these'+who+'? Book an AI Business Audit, or just book a call to talk it through. Either way, we’ll email a short fix plan to '+f.email+' within two business days: what to fix first, what each fix involves, and which package covers it.';
         setScore(report.score);
       }else{
         acTag.textContent='Your report';acVerdict.textContent='The check didn’t finish';acNum.textContent='?';
@@ -2449,10 +2459,10 @@ CHECK_AUTO = r"""<section class="section check" id="check">
             <p>Under 40 is &ldquo;Hard to find&rdquo;, 40 to 69 &ldquo;Needs work&rdquo;, 70 and up &ldquo;In good shape&rdquo;.</p>
           </details>
           <div class="ac-next" id="ac-next" hidden>
-            <p id="ac-next-text">Want help fixing these? Book a call and we'll walk through it together. Either way, we'll email a short fix plan within two business days.</p>
+            <p id="ac-next-text">Want a full plan for fixing these? Book an AI Business Audit, or just book a call to talk it through. Either way, we'll email a short fix plan within two business days.</p>
             <div class="btn-row">
-              <a class="btn btn--primary" href="contact.html#call">Book a call about this <span class="arrow">&rarr;</span></a>
-              <a class="btn btn--ghost" href="services.html">See the packages</a>
+              <a class="btn btn--primary" href="contact.html?want=audit#start">Book an audit <span class="arrow">&rarr;</span></a>
+              <a class="btn btn--ghost" href="contact.html?want=call#start">Book a call</a>
             </div>
           </div>
         </div>
@@ -2638,35 +2648,38 @@ home = """
 <section class="section band-teal hp-packages" id="packages">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Packages</span>
+      <span class="eyebrow">Where to start</span>
       <h2>Three Ways to Start</h2>
-      <p class="lede" style="margin-top:18px">Each package pairs a website with the systems that handle the
-      busywork around it.</p>
+      <p class="lede" style="margin-top:18px">Pick the one that fits where you are today.</p>
     </div>
     <div class="grid g3 reveal">
       <article class="card hp-pk">
-        __ICON_starter__
-        <span class="card__tag">Get found</span>
-        <h3>Starter</h3>
-        <p class="hp-pk__for">For businesses running on referrals, with no website or an outdated one.</p>
-        <p>A one-page site, your Google profile tidied, and a drafted reply for every new review.</p>
-        <a class="card__link" href="services.html#pk-starter">What's included <span class="arrow">&rarr;</span></a>
+        <svg class="who-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="8" width="28" height="34" rx="4" class="s"/><path d="M18 5h12v6H18z" class="s"/><path d="M16 22h16M16 29h10" class="s t"/><path d="M27 37l4 4 8-9" class="a"/></svg>
+        <span class="card__tag">Get a plan</span>
+        <h3>AI Business Audit</h3>
+        <p class="hp-pk__for">Not sure what you need yet.</p>
+        <p>One call about how your business runs, then a written report and a 90-day plan. It goes deeper than the free check, and the fee comes off your package if you go ahead within 30 days.</p>
+        <div class="w-links"><a class="card__link" href="contact.html?want=audit#start">Book an audit <span class="arrow">&rarr;</span></a><a class="w-sub w-sub--card" href="services.html#faq-audit">How it works</a></div>
       </article>
       <article class="card hp-pk">
-        __ICON_standard__
-        <span class="card__tag">Get leads</span>
-        <h3>Standard</h3>
-        <p class="hp-pk__for">For businesses that get inquiries but lose some to slow replies or forgotten quotes.</p>
-        <p>Five pages written for you, instant replies to every inquiry, and follow-up on quiet quotes.</p>
-        <a class="card__link" href="services.html#pk-standard">What's included <span class="arrow">&rarr;</span></a>
+        <svg class="who-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6l18 9-18 9-18-9z" class="s"/><path d="M6 24l18 9 18-9" class="s t"/><path d="M6 33l18 9 18-9" class="a"/></svg>
+        <span class="card__tag">Get it built</span>
+        <h3>A Package</h3>
+        <p class="hp-pk__for">Ready for a website and the systems around it.</p>
+        <ul class="w-pk">
+          <li><a href="services.html#pk-starter"><b>Starter</b><span>Get found</span></a></li>
+          <li><a href="services.html#pk-standard"><b>Standard</b><span>Get leads</span></a></li>
+          <li><a href="services.html#pk-premium"><b>Premium</b><span>Get booked</span></a></li>
+        </ul>
+        <a class="card__link" href="services.html">Compare the packages <span class="arrow">&rarr;</span></a>
       </article>
       <article class="card hp-pk">
-        __ICON_premium__
-        <span class="card__tag">Get booked</span>
-        <h3>Premium</h3>
-        <p class="hp-pk__for">For businesses outgrowing word of mouth, handling quotes and bookings after hours.</p>
-        <p>Online booking, a chat assistant that answers at any hour, and missed-call text-back.</p>
-        <a class="card__link" href="services.html#pk-premium">What's included <span class="arrow">&rarr;</span></a>
+        <svg class="who-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" class="s"/><path d="M27 11l-10 15h8l-4 11 12-16h-8l3-10z" class="af"/></svg>
+        <span class="card__tag">Get one fix</span>
+        <h3>AI Quick Win</h3>
+        <p class="hp-pk__for">Already have a website you like.</p>
+        <p>We set up one system that handles one thing that eats your week, in about two weeks. Training included.</p>
+        <a class="card__link" href="services.html#quickwin">Pick my Quick Win <span class="arrow">&rarr;</span></a>
       </article>
     </div>
     <div class="price-banner reveal">
@@ -2674,7 +2687,6 @@ home = """
       <p><span class="price-banner__lbl">Packages start at</span> <b>$1,200</b> <span class="price-banner__plus">plus a monthly plan from</span> <b>$59</b></p>
       <a class="btn btn--primary" href="services.html">See the packages <span class="arrow">&rarr;</span></a>
     </div>
-    <p class="hp-qw">Already have a website you like? <a href="services.html#quickwin">Start with an AI Quick Win</a>.</p>
   </div>
 </section>
 
@@ -2842,8 +2854,8 @@ def know(n, q, a):
 </div>""" % (n, q, a)
 
 
-def faq(q, a):
-    return """      <details>
+def faq(q, a, fid=""):
+    return ("""      <details id="%s">""" % fid if fid else """      <details>""") + """
         <summary>%s</summary>
         <p>%s</p>
       </details>""" % (q, a)
@@ -3009,6 +3021,7 @@ __SUN__
 %s
 %s
 %s
+%s
     </div>
     <div class="card card--dark cta-card reveal" style="text-align:center;margin-top:clamp(48px,5.6vw,72px)">
       <h2 style="max-width:22ch;margin-inline:auto">Not Sure Which Package Fits?</h2>
@@ -3049,18 +3062,23 @@ __SUN__
   TOPO,
   WAVE,
   faq("Do I need to be good with technology?",
-      "No. We build and set everything up. You get a short training session and a one-page guide "
-      "written in plain English."),
+      "No. We build and set everything up, then give you a short training session and a one-page "
+      "guide written in plain English."),
   faq("Will the AI say things I wouldn't?",
-      "Not without you seeing it first. Review replies and follow-ups start as drafts you approve. "
-      "You choose when, or whether, to let them send on their own."),
-  faq("What happens to my customers' information?",
-      "It stays yours. We set clear rules on what the AI tools can see, we never use your customer "
-      "list for anything else, and if you ever leave, it goes with you."),
+      "Not without your OK. Review replies and follow-ups start as drafts you approve, and you choose "
+      "when, or whether, they send on their own."),
+  faq("What's the AI Business Audit?",
+      "A 60 to 90 minute call about how your business runs, by video or in person if you're local. "
+      "Within five business days you get a written report and a 90-day plan, then a 20-minute call "
+      "to go through it. It costs $300, and the full fee comes off any package or AI Quick Win you "
+      "sign within 30 days of the report.", "faq-audit"),
+  faq("Who owns my customers' information?",
+      "You do. We set clear rules on what the AI tools can see, we never use your customer list for "
+      "anything else, and if you ever leave, it goes with you."),
   faq("Who builds it?",
       "I do. Every project, from the free check to launch."),
   faq("How fast will I hear back?",
-      "Within two business days."),
+      "Within two business days, from a person."),
   RIDGE_FOOT)
 
 
@@ -3101,6 +3119,7 @@ contact = """
           <div class="choice__opts">
             <label class="pill"><input type="radio" name="want" value="Start a package" id="want-start" required><span>Start a package</span></label>
             <label class="pill"><input type="radio" name="want" value="Call" id="want-call"><span>Book a call</span></label>
+            <label class="pill"><input type="radio" name="want" value="AI Business Audit" id="want-audit"><span>Book an audit</span></label>
             <label class="pill"><input type="radio" name="want" value="Question" id="want-question"><span>Just a question</span></label>
           </div>
         </fieldset>

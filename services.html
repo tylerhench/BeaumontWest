@@ -1147,8 +1147,17 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .head--wide{max-width:none}
 .hero h1 .h1-2{display:block}
 .hero h1,.hero h1 .h1-2{text-wrap:balance}
-.hp-qw{text-align:center;margin:22px 0 0;color:rgba(253,240,220,.85);font-size:clamp(17px,1.35vw,19px)}
-.hp-qw a{color:var(--cream);text-decoration:none;border-bottom:1.5px solid var(--peach);padding-bottom:1px}
+/* Three ways to start */
+.w-sub{font-family:var(--display);font-weight:600;font-size:14px;color:var(--teal);text-decoration:none;border-bottom:1.5px solid var(--coral);padding-bottom:1px}
+.w-links{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
+.hp-pk .w-links .card__link{margin-top:0;padding-top:0}
+.w-sub--card{font-size:13.5px;color:var(--teal-mid)}
+.w-pk{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+.w-pk a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-decoration:none;padding:10px 14px;border-radius:10px;background:var(--paper);border:1.5px solid rgba(27,69,82,.14)}
+.w-pk a:hover{border-color:var(--coral)}
+.w-pk a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.w-pk b{font-family:var(--display);font-weight:600;color:var(--teal);font-size:17px}
+.w-pk span{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid)}
 .demo-band + .check,.demo-band + .section{border-top:1px solid var(--rule)}
 .demo-band .dtabs button{border-color:rgba(27,69,82,.28);color:var(--teal)}
 .demo-band .dtabs button small{color:var(--teal-mid)}
@@ -1579,15 +1588,19 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
     <div class="faq reveal">
       <details>
         <summary>Do I need to be good with technology?</summary>
-        <p>No. We build and set everything up. You get a short training session and a one-page guide written in plain English.</p>
+        <p>No. We build and set everything up, then give you a short training session and a one-page guide written in plain English.</p>
       </details>
       <details>
         <summary>Will the AI say things I wouldn't?</summary>
-        <p>Not without you seeing it first. Review replies and follow-ups start as drafts you approve. You choose when, or whether, to let them send on their own.</p>
+        <p>Not without your OK. Review replies and follow-ups start as drafts you approve, and you choose when, or whether, they send on their own.</p>
+      </details>
+      <details id="faq-audit">
+        <summary>What's the AI Business Audit?</summary>
+        <p>A 60 to 90 minute call about how your business runs, by video or in person if you're local. Within five business days you get a written report and a 90-day plan, then a 20-minute call to go through it. It costs $300, and the full fee comes off any package or AI Quick Win you sign within 30 days of the report.</p>
       </details>
       <details>
-        <summary>What happens to my customers' information?</summary>
-        <p>It stays yours. We set clear rules on what the AI tools can see, we never use your customer list for anything else, and if you ever leave, it goes with you.</p>
+        <summary>Who owns my customers' information?</summary>
+        <p>You do. We set clear rules on what the AI tools can see, we never use your customer list for anything else, and if you ever leave, it goes with you.</p>
       </details>
       <details>
         <summary>Who builds it?</summary>
@@ -1595,7 +1608,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
       </details>
       <details>
         <summary>How fast will I hear back?</summary>
-        <p>Within two business days.</p>
+        <p>Within two business days, from a person.</p>
       </details>
     </div>
     <div class="card card--dark cta-card reveal" style="text-align:center;margin-top:clamp(48px,5.6vw,72px)">
@@ -1708,7 +1721,8 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
       upd();
     }
   }
-  var pre={'call':'want-call','question':'want-question'}[new URLSearchParams(location.search).get('want')]||(new URLSearchParams(location.search).get('package')?'want-start':null);
+  if(location.hash){var dh=document.getElementById(location.hash.slice(1));if(dh&&dh.tagName==='DETAILS')dh.open=true;}
+  var pre={'call':'want-call','question':'want-question','audit':'want-audit'}[new URLSearchParams(location.search).get('want')]||(new URLSearchParams(location.search).get('package')?'want-start':null);
   if(pre){var w=document.getElementById(pre);if(w)w.checked=true;}
   var f=document.getElementById('projectform');
   if(f){f.addEventListener('submit',function(ev){
@@ -2102,7 +2116,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
           return '<li><span class="ck-chip '+esc(it.s)+'">'+LABEL[it.s]+'</span><span class="ck-t">'+esc(it.t)+'</span><p class="ck-d">'+esc(it.d)+'</p></li>';
         }).join('');
         acReco.innerHTML='<span class="eyebrow">Best fit</span><strong>'+esc(report.pk)+'</strong><p>'+esc(report.why)+'</p>';
-        $('ac-next-text').textContent='Want help fixing these'+who+'? Book a call and we’ll walk through it together. Either way, we’ll email a short fix plan to '+f.email+' within two business days: what to fix first, what each fix involves, and which package covers it.';
+        $('ac-next-text').textContent='Want a full plan for fixing these'+who+'? Book an AI Business Audit, or just book a call to talk it through. Either way, we’ll email a short fix plan to '+f.email+' within two business days: what to fix first, what each fix involves, and which package covers it.';
         setScore(report.score);
       }else{
         acTag.textContent='Your report';acVerdict.textContent='The check didn’t finish';acNum.textContent='?';

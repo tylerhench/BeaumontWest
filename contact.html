@@ -1147,8 +1147,17 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .head--wide{max-width:none}
 .hero h1 .h1-2{display:block}
 .hero h1,.hero h1 .h1-2{text-wrap:balance}
-.hp-qw{text-align:center;margin:22px 0 0;color:rgba(253,240,220,.85);font-size:clamp(17px,1.35vw,19px)}
-.hp-qw a{color:var(--cream);text-decoration:none;border-bottom:1.5px solid var(--peach);padding-bottom:1px}
+/* Three ways to start */
+.w-sub{font-family:var(--display);font-weight:600;font-size:14px;color:var(--teal);text-decoration:none;border-bottom:1.5px solid var(--coral);padding-bottom:1px}
+.w-links{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
+.hp-pk .w-links .card__link{margin-top:0;padding-top:0}
+.w-sub--card{font-size:13.5px;color:var(--teal-mid)}
+.w-pk{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+.w-pk a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-decoration:none;padding:10px 14px;border-radius:10px;background:var(--paper);border:1.5px solid rgba(27,69,82,.14)}
+.w-pk a:hover{border-color:var(--coral)}
+.w-pk a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.w-pk b{font-family:var(--display);font-weight:600;color:var(--teal);font-size:17px}
+.w-pk span{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid)}
 .demo-band + .check,.demo-band + .section{border-top:1px solid var(--rule)}
 .demo-band .dtabs button{border-color:rgba(27,69,82,.28);color:var(--teal)}
 .demo-band .dtabs button small{color:var(--teal-mid)}
@@ -1379,6 +1388,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
           <div class="choice__opts">
             <label class="pill"><input type="radio" name="want" value="Start a package" id="want-start" required><span>Start a package</span></label>
             <label class="pill"><input type="radio" name="want" value="Call" id="want-call"><span>Book a call</span></label>
+            <label class="pill"><input type="radio" name="want" value="AI Business Audit" id="want-audit"><span>Book an audit</span></label>
             <label class="pill"><input type="radio" name="want" value="Question" id="want-question"><span>Just a question</span></label>
           </div>
         </fieldset>
@@ -1578,7 +1588,8 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
       upd();
     }
   }
-  var pre={'call':'want-call','question':'want-question'}[new URLSearchParams(location.search).get('want')]||(new URLSearchParams(location.search).get('package')?'want-start':null);
+  if(location.hash){var dh=document.getElementById(location.hash.slice(1));if(dh&&dh.tagName==='DETAILS')dh.open=true;}
+  var pre={'call':'want-call','question':'want-question','audit':'want-audit'}[new URLSearchParams(location.search).get('want')]||(new URLSearchParams(location.search).get('package')?'want-start':null);
   if(pre){var w=document.getElementById(pre);if(w)w.checked=true;}
   var f=document.getElementById('projectform');
   if(f){f.addEventListener('submit',function(ev){
@@ -1972,7 +1983,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
           return '<li><span class="ck-chip '+esc(it.s)+'">'+LABEL[it.s]+'</span><span class="ck-t">'+esc(it.t)+'</span><p class="ck-d">'+esc(it.d)+'</p></li>';
         }).join('');
         acReco.innerHTML='<span class="eyebrow">Best fit</span><strong>'+esc(report.pk)+'</strong><p>'+esc(report.why)+'</p>';
-        $('ac-next-text').textContent='Want help fixing these'+who+'? Book a call and we’ll walk through it together. Either way, we’ll email a short fix plan to '+f.email+' within two business days: what to fix first, what each fix involves, and which package covers it.';
+        $('ac-next-text').textContent='Want a full plan for fixing these'+who+'? Book an AI Business Audit, or just book a call to talk it through. Either way, we’ll email a short fix plan to '+f.email+' within two business days: what to fix first, what each fix involves, and which package covers it.';
         setScore(report.score);
       }else{
         acTag.textContent='Your report';acVerdict.textContent='The check didn’t finish';acNum.textContent='?';
