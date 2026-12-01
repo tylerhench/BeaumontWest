@@ -727,7 +727,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 /* ---------- contact rail ---------- */
 .rail{display:grid;gap:26px}
 .rail__item{border-top:1px solid var(--rule);padding-top:18px}
-.rail__item h3{font-size:16px;margin-bottom:6px}
+.rail__item h2{font-size:16px;line-height:1.3;margin:0 0 6px;max-width:none;translate:none;letter-spacing:normal}
 .rail__item a{font-family:var(--display);font-weight:500;text-decoration:none;
   border-bottom:1.5px solid var(--coral);padding-bottom:1px}
 
@@ -736,8 +736,8 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .lockup--footer{height:88px;width:auto}
 .foot__top{display:grid;gap:40px;grid-template-columns:1fr}
 @media(min-width:820px){.foot__top{grid-template-columns:1.2fr .8fr .8fr}}
-.foot h4{font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;
-  font-weight:600;color:rgba(253,240,220,.62);margin:0 0 16px}
+.foot h2{font-family:var(--display);font-size:13px;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:600;color:rgba(253,240,220,.62);margin:0 0 16px;max-width:none;translate:none}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
 @media(max-width:899px){.foot ul{gap:0}.foot li{min-height:44px;display:flex;align-items:center}
   .foot li a{position:relative}.foot li a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}}
@@ -810,6 +810,15 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .bsteps li.done::before{background:var(--coral)}
 .bsteps li.now{background:var(--teal);color:var(--cream)}
 .bsteps li.now::before{background:var(--peach)}
+.bpause{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 12px;
+  border-radius:999px;border:1px solid rgba(27,69,82,.22);background:rgba(251,246,236,.85);cursor:pointer;
+  font-family:var(--display);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.bpause:hover{border-color:var(--teal)}
+.bpause:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.bpause svg{width:14px;height:14px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bpause .i-play{display:none;fill:var(--teal);stroke:none}
+.bpause[aria-pressed="true"] .i-play{display:block}
+.bpause[aria-pressed="true"] .i-pause{display:none}
 
 .phone{--pw:clamp(196px,16vw,218px);width:var(--pw);aspect-ratio:9/18.4;border-radius:calc(var(--pw) * .15);
   background:var(--teal-deep);padding:calc(var(--pw) * .034);position:relative;font-size:calc(var(--pw) / 23);
@@ -1300,7 +1309,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
   background:var(--peach);color:var(--teal);border-radius:16px;padding:18px clamp(18px,2.6vw,30px)}
 .price-banner p{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(17px,1.5vw,20px);line-height:1.35}
 .price-banner b{font-weight:700;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:0 4px}
-.price-banner .price-banner__note{font-size:15px;font-weight:500;color:var(--teal-sub)}
+.price-banner .price-banner__note{font-size:15px;font-weight:500;color:var(--teal)}
 .price-banner{position:relative;overflow:hidden;isolation:isolate;padding-right:clamp(18px,24vw,300px)}
 /* a pale peach edge around the banner (no glow) */
 .price-banner{box-shadow:0 0 0 2.5px rgba(250,217,186,.95)}
@@ -1677,11 +1686,21 @@ JS = r"""
       }catch(e){}
     };
 
+    var pauseBtn=document.getElementById('bpause'),paused=false;
+    var setPaused=function(v){paused=v;pauseBtn.setAttribute('aria-pressed',v?'true':'false');
+      pauseBtn.querySelector('span').textContent=v?'Play animation':'Pause animation';};
+    if(pauseBtn&&!reduce){
+      pauseBtn.hidden=false;
+      pauseBtn.addEventListener('click',function(){
+        if(paused){setPaused(false);loop(300);}
+        else{setPaused(true);run++;finish();}
+      });
+    }
     btns.forEach(function(b){b.addEventListener('click',function(){
       var m=b.getAttribute('data-mode');
       if(m===mode)return;
       run++;show(m);finish();
-      if(!reduce)loop(500);
+      if(!reduce&&!paused)loop(500);
     });});
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(root);
@@ -1785,7 +1804,7 @@ JS = r"""
       if(el.classList.contains('pv--book')){
         var slots=[].slice.call(el.querySelectorAll('.pv__slots i')),toast=el.querySelector('.pv__toast'),count=el.querySelector('.pv__count');
         var order=[6,1,12,8,3,10,14,0,5,9];
-        return {ms:800,tick:function(){
+        return {ms:800,rounds:6,tick:function(){
           var n=slots.filter(function(s){return s.classList.contains('on');}).length;
           if(n>=order.length){slots.forEach(function(s){s.classList.remove('on');});n=0;}
           else{slots[order[n]].classList.add('on');n++;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},900);}
@@ -1794,7 +1813,7 @@ JS = r"""
       }
       if(el.classList.contains('pv--web')){
         var tabs=[].slice.call(el.querySelectorAll('.pv__nav i')),pgs=[].slice.call(el.querySelectorAll('.pv__pages > div')),wp=0;
-        return {ms:1100,tick:function(){
+        return {ms:1100,rounds:pgs.length-1,tick:function(){
           wp=(wp+1)%pgs.length;
           tabs.forEach(function(t,i){t.classList.toggle('on',i===wp);});
           pgs.forEach(function(p,i){p.classList.toggle('on',i===wp);});
@@ -1806,7 +1825,7 @@ JS = r"""
       var el=x.target,lp=loops.get(el);
       el.classList.toggle('play',x.isIntersecting);
       if(!lp)return;
-      if(x.isIntersecting&&!lp.timer)lp.timer=setInterval(lp.tick,lp.ms);
+      if(x.isIntersecting&&!lp.timer&&!lp.done){var n=lp.rounds;lp.timer=setInterval(function(){lp.tick();if(--n<=0){clearInterval(lp.timer);lp.timer=null;lp.done=true;}},lp.ms);}
       if(!x.isIntersecting&&lp.timer){clearInterval(lp.timer);lp.timer=null;}
     });},{threshold:.3});
     var start=function(el){var lp=loops.get(el);el.classList.add('play');if(lp&&!lp.timer){lp.tick();lp.timer=setInterval(lp.tick,lp.ms);}};
@@ -2244,7 +2263,7 @@ FOOTER = """<footer class="foot">
         <p class="foot__blurb">Websites and AI tools for service businesses, coast to coast. We build it and keep it running. You run your business.</p>
       </div>
       <div>
-        <h4>Pages</h4>
+        <h2>Pages</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="services.html">Packages</a></li>
@@ -2254,7 +2273,7 @@ FOOTER = """<footer class="foot">
         </ul>
       </div>
       <div>
-        <h4>Get in touch</h4>
+        <h2>Get in touch</h2>
         <ul>
           <li><a href="mailto:info@beaumontwest.com">info@beaumontwest.com</a></li>
           <li><a href="tel:+15550142200">(555) 014-2200</a></li>
@@ -2569,6 +2588,7 @@ home = """
         <button type="button" id="mode-one" data-mode="one" aria-pressed="true">One-page site<small>Starter</small></button>
         <button type="button" id="mode-multi" data-mode="multi" aria-pressed="false">Multi-page site<small>Standard &middot; Premium</small></button>
       </div>
+      <button type="button" class="bpause" id="bpause" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5.5 3.5l7 4.5-7 4.5z"/></svg><span>Pause animation</span></button>
       <ol class="bsteps" aria-label="Build progress">
         <li>Intake</li><li>Sample page</li><li>Build out</li><li>Live</li>
       </ol>
@@ -3209,17 +3229,17 @@ contact = """
     <div class="reveal">
       <div class="rail">
         <div class="rail__item">
-          <h3>Email</h3>
+          <h2>Email</h2>
           <p class="small" style="margin-bottom:8px">Best for details, photos and existing site links.</p>
           <a href="mailto:info@beaumontwest.com">info@beaumontwest.com</a>
         </div>
         <div class="rail__item">
-          <h3>Phone</h3>
+          <h2>Phone</h2>
           <p class="small" style="margin-bottom:8px">Weekdays, 8am to 6pm Pacific. Text is fine.</p>
           <a href="tel:+15550142200">(555) 014-2200</a>
         </div>
         <div class="rail__item">
-          <h3>What Happens Next</h3>
+          <h2>What Happens Next</h2>
           <p class="small">Picked a package? We'll book your free check and intake. Booked a call? We'll send times that suit you. Nothing is charged until you
           choose a package and pay the first half of setup.</p>
         </div>
@@ -3263,6 +3283,39 @@ sitemap.append("</urlset>")
 with open(os.path.join(OUT, "sitemap.xml"), "w") as fh:
     fh.write("\n".join(sitemap) + "\n")
 print("wrote sitemap.xml")
+
+# Security headers, read by Cloudflare (not served as a page). Rebuilt each time so the
+# Content-Security-Policy always allows the current check Worker address.
+_check_origin = ""
+if CHECK_ENDPOINT:
+    from urllib.parse import urlsplit
+    _u = urlsplit(CHECK_ENDPOINT)
+    _check_origin = " %s://%s" % (_u.scheme, _u.netloc)
+_csp = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com",
+    "img-src 'self' data:",
+    "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://api.web3forms.com"
+    + _check_origin + " https://cloudflareinsights.com",
+    "frame-src https://challenges.cloudflare.com",
+    "form-action 'self' https://api.web3forms.com",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "upgrade-insecure-requests",
+])
+with open(os.path.join(OUT, "_headers"), "w") as fh:
+    fh.write("# Security headers for every page, applied by Cloudflare. Generated by build.py.\n"
+             "/*\n"
+             "  Strict-Transport-Security: max-age=31536000\n"
+             "  X-Content-Type-Options: nosniff\n"
+             "  Referrer-Policy: strict-origin-when-cross-origin\n"
+             "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()\n"
+             "  X-Frame-Options: DENY\n"
+             "  Content-Security-Policy: " + _csp + "\n")
+print("wrote _headers")
 
 for slug, title, desc, body in PAGES:
     with open(os.path.join(OUT, slug), "w") as fh:

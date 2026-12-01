@@ -545,7 +545,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 /* ---------- contact rail ---------- */
 .rail{display:grid;gap:26px}
 .rail__item{border-top:1px solid var(--rule);padding-top:18px}
-.rail__item h3{font-size:16px;margin-bottom:6px}
+.rail__item h2{font-size:16px;line-height:1.3;margin:0 0 6px;max-width:none;translate:none;letter-spacing:normal}
 .rail__item a{font-family:var(--display);font-weight:500;text-decoration:none;
   border-bottom:1.5px solid var(--coral);padding-bottom:1px}
 
@@ -554,8 +554,8 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .lockup--footer{height:88px;width:auto}
 .foot__top{display:grid;gap:40px;grid-template-columns:1fr}
 @media(min-width:820px){.foot__top{grid-template-columns:1.2fr .8fr .8fr}}
-.foot h4{font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;
-  font-weight:600;color:rgba(253,240,220,.62);margin:0 0 16px}
+.foot h2{font-family:var(--display);font-size:13px;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:600;color:rgba(253,240,220,.62);margin:0 0 16px;max-width:none;translate:none}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
 @media(max-width:899px){.foot ul{gap:0}.foot li{min-height:44px;display:flex;align-items:center}
   .foot li a{position:relative}.foot li a::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}}
@@ -628,6 +628,15 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .bsteps li.done::before{background:var(--coral)}
 .bsteps li.now{background:var(--teal);color:var(--cream)}
 .bsteps li.now::before{background:var(--peach)}
+.bpause{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:5px 12px;
+  border-radius:999px;border:1px solid rgba(27,69,82,.22);background:rgba(251,246,236,.85);cursor:pointer;
+  font-family:var(--display);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.bpause:hover{border-color:var(--teal)}
+.bpause:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.bpause svg{width:14px;height:14px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bpause .i-play{display:none;fill:var(--teal);stroke:none}
+.bpause[aria-pressed="true"] .i-play{display:block}
+.bpause[aria-pressed="true"] .i-pause{display:none}
 
 .phone{--pw:clamp(196px,16vw,218px);width:var(--pw);aspect-ratio:9/18.4;border-radius:calc(var(--pw) * .15);
   background:var(--teal-deep);padding:calc(var(--pw) * .034);position:relative;font-size:calc(var(--pw) / 23);
@@ -1118,7 +1127,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
   background:var(--peach);color:var(--teal);border-radius:16px;padding:18px clamp(18px,2.6vw,30px)}
 .price-banner p{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(17px,1.5vw,20px);line-height:1.35}
 .price-banner b{font-weight:700;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:0 4px}
-.price-banner .price-banner__note{font-size:15px;font-weight:500;color:var(--teal-sub)}
+.price-banner .price-banner__note{font-size:15px;font-weight:500;color:var(--teal)}
 .price-banner{position:relative;overflow:hidden;isolation:isolate;padding-right:clamp(18px,24vw,300px)}
 /* a pale peach edge around the banner (no glow) */
 .price-banner{box-shadow:0 0 0 2.5px rgba(250,217,186,.95)}
@@ -1386,6 +1395,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
         <button type="button" id="mode-one" data-mode="one" aria-pressed="true">One-page site<small>Starter</small></button>
         <button type="button" id="mode-multi" data-mode="multi" aria-pressed="false">Multi-page site<small>Standard &middot; Premium</small></button>
       </div>
+      <button type="button" class="bpause" id="bpause" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5.5 3.5l7 4.5-7 4.5z"/></svg><span>Pause animation</span></button>
       <ol class="bsteps" aria-label="Build progress">
         <li>Intake</li><li>Sample page</li><li>Build out</li><li>Live</li>
       </ol>
@@ -1788,7 +1798,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
         <p class="foot__blurb">Websites and AI tools for service businesses, coast to coast. We build it and keep it running. You run your business.</p>
       </div>
       <div>
-        <h4>Pages</h4>
+        <h2>Pages</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="services.html">Packages</a></li>
@@ -1798,7 +1808,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
         </ul>
       </div>
       <div>
-        <h4>Get in touch</h4>
+        <h2>Get in touch</h2>
         <ul>
           <li><a href="mailto:info@beaumontwest.com">info@beaumontwest.com</a></li>
           <li><a href="tel:+12033509742">(203) 350-9742</a></li>
@@ -1994,11 +2004,21 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
       }catch(e){}
     };
 
+    var pauseBtn=document.getElementById('bpause'),paused=false;
+    var setPaused=function(v){paused=v;pauseBtn.setAttribute('aria-pressed',v?'true':'false');
+      pauseBtn.querySelector('span').textContent=v?'Play animation':'Pause animation';};
+    if(pauseBtn&&!reduce){
+      pauseBtn.hidden=false;
+      pauseBtn.addEventListener('click',function(){
+        if(paused){setPaused(false);loop(300);}
+        else{setPaused(true);run++;finish();}
+      });
+    }
     btns.forEach(function(b){b.addEventListener('click',function(){
       var m=b.getAttribute('data-mode');
       if(m===mode)return;
       run++;show(m);finish();
-      if(!reduce)loop(500);
+      if(!reduce&&!paused)loop(500);
     });});
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(root);
@@ -2102,7 +2122,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
       if(el.classList.contains('pv--book')){
         var slots=[].slice.call(el.querySelectorAll('.pv__slots i')),toast=el.querySelector('.pv__toast'),count=el.querySelector('.pv__count');
         var order=[6,1,12,8,3,10,14,0,5,9];
-        return {ms:800,tick:function(){
+        return {ms:800,rounds:6,tick:function(){
           var n=slots.filter(function(s){return s.classList.contains('on');}).length;
           if(n>=order.length){slots.forEach(function(s){s.classList.remove('on');});n=0;}
           else{slots[order[n]].classList.add('on');n++;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},900);}
@@ -2111,7 +2131,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
       }
       if(el.classList.contains('pv--web')){
         var tabs=[].slice.call(el.querySelectorAll('.pv__nav i')),pgs=[].slice.call(el.querySelectorAll('.pv__pages > div')),wp=0;
-        return {ms:1100,tick:function(){
+        return {ms:1100,rounds:pgs.length-1,tick:function(){
           wp=(wp+1)%pgs.length;
           tabs.forEach(function(t,i){t.classList.toggle('on',i===wp);});
           pgs.forEach(function(p,i){p.classList.toggle('on',i===wp);});
@@ -2123,7 +2143,7 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
       var el=x.target,lp=loops.get(el);
       el.classList.toggle('play',x.isIntersecting);
       if(!lp)return;
-      if(x.isIntersecting&&!lp.timer)lp.timer=setInterval(lp.tick,lp.ms);
+      if(x.isIntersecting&&!lp.timer&&!lp.done){var n=lp.rounds;lp.timer=setInterval(function(){lp.tick();if(--n<=0){clearInterval(lp.timer);lp.timer=null;lp.done=true;}},lp.ms);}
       if(!x.isIntersecting&&lp.timer){clearInterval(lp.timer);lp.timer=null;}
     });},{threshold:.3});
     var start=function(el){var lp=loops.get(el);el.classList.add('play');if(lp&&!lp.timer){lp.tick();lp.timer=setInterval(lp.tick,lp.ms);}};

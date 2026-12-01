@@ -9,6 +9,7 @@ index.html      Home (generated)
 services.html   Packages (generated)
 contact.html    Contact (generated)
 sitemap.xml     Sitemap (generated)
+_headers        Security headers Cloudflare adds to every page (generated)
 assets/         Logos, favicons, social image and the logo usage guide
 ```
 
@@ -18,8 +19,8 @@ Edit `build.py`, then run:
 python3 build.py
 ```
 
-It rewrites `index.html`, `services.html`, `contact.html` and `sitemap.xml` next to
-it. To preview changes without touching the live pages, build into another folder:
+It rewrites `index.html`, `services.html`, `contact.html`, `sitemap.xml` and `_headers`
+next to it. To preview changes without touching the live pages, build into another folder:
 
 ```
 BWS_OUT=mockups python3 build.py
@@ -64,6 +65,10 @@ loads quickly 10, easy to contact 10, bookings and quotes 15, review replies 15
 you in the lead email.
 
 ## Deploying
+
+`_headers` sets the security headers (HTTPS only, no framing by other sites, and a
+Content-Security-Policy listing the outside services the pages use). If you add a new
+outside service, add it to the policy in `build.py` and rebuild, or the browser will block it.
 
 The folder deploys as-is to Cloudflare (Workers static assets or Pages), Netlify or
 GitHub Pages. `.assetsignore` keeps `build.py`, this README, `worker/` and
