@@ -1335,6 +1335,13 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .w-links{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
 .hp-pk .w-links .card__link{margin-top:0;padding-top:0}
 .w-sub--card{font-size:13.5px;color:var(--teal-mid)}
+/* Three ways to start: centered choice cards, like the How it works steps */
+.hp-packages .hp-pk{text-align:center;align-items:center}
+.hp-packages .hp-pk .who-ic{position:static;display:block;margin:0 auto 14px}
+.hp-packages .hp-pk .card__tag{padding-right:0}
+.hp-packages .hp-pk .card__link{align-self:center}
+.hp-packages .w-pk{width:100%;text-align:left}
+.hp-packages .w-links{justify-content:center;align-self:stretch}
 .w-pk{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
 .w-pk a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-decoration:none;padding:10px 14px;border-radius:10px;background:var(--paper);border:1.5px solid rgba(27,69,82,.14)}
 .w-pk a:hover{border-color:var(--coral)}
@@ -1926,7 +1933,7 @@ JS = r"""
           return '<li><span class="ck-chip '+esc(it.s)+'">'+LABEL[it.s]+'</span><span class="ck-t">'+esc(it.t)+'</span><p class="ck-d">'+esc(it.d)+'</p></li>';
         }).join('');
         acReco.innerHTML='<span class="eyebrow">Best fit</span><strong>'+esc(report.pk)+'</strong><p>'+esc(report.why)+'</p>';
-        $('ac-next-text').textContent='Want a full plan for fixing these'+who+'? Book an AI Business Audit, or just book a call to talk it through. Either way, we’ll email a short fix plan to '+f.email+' within two business days: what to fix first, what each fix involves, and which package covers it.';
+        $('ac-next-text').textContent='Want a full plan for fixing these'+who+'? Book an AI Business Audit, or book a call to talk it through. Either way, we’ll email you a short fix plan to '+f.email+' within two business days: what to fix first, what each fix involves, and which package covers it.';
         setScore(report.score);
       }else{
         acTag.textContent='Your report';acVerdict.textContent='The check didn’t finish';acNum.textContent='?';
@@ -2234,7 +2241,7 @@ FOOTER = """<footer class="foot">
     <div class="foot__top">
       <div>
         %s
-        <p class="foot__blurb">Websites and AI systems for service businesses, coast to coast. We build it and keep it running. You run your business.</p>
+        <p class="foot__blurb">Websites and AI tools for service businesses, coast to coast. We build it and keep it running. You run your business.</p>
       </div>
       <div>
         <h4>Pages</h4>
@@ -2355,8 +2362,7 @@ CHECK_AUTO = r"""<section class="section check" id="check">
     <div class="head reveal">
       <span class="eyebrow">Free website check</span>
       <h2>See What Customers See When They Look You Up</h2>
-      <p class="lede" style="margin-top:18px">Tell us where to look. In under a minute you'll get a score out of 100
-      and the things to fix first. No website yet? That counts too.</p>
+      <p class="lede" style="margin-top:18px">Enter your business name and town. In under a minute you'll get a score out of 100 and the things to fix first. No website yet? That counts too.</p>
     </div>
     <div class="check__grid">
       <form class="card check__form reveal" id="autocheck" data-endpoint="__CHECK_ENDPOINT__" novalidate>
@@ -2459,7 +2465,7 @@ CHECK_AUTO = r"""<section class="section check" id="check">
             <p>Under 40 is &ldquo;Hard to find&rdquo;, 40 to 69 &ldquo;Needs work&rdquo;, 70 and up &ldquo;In good shape&rdquo;.</p>
           </details>
           <div class="ac-next" id="ac-next" hidden>
-            <p id="ac-next-text">Want a full plan for fixing these? Book an AI Business Audit, or just book a call to talk it through. Either way, we'll email a short fix plan within two business days.</p>
+            <p id="ac-next-text">Want a full plan for fixing these? Book an AI Business Audit, or book a call to talk it through. Either way, we'll email you a short fix plan within two business days.</p>
             <div class="btn-row">
               <a class="btn btn--primary" href="contact.html?want=audit#start">Book an audit <span class="arrow">&rarr;</span></a>
               <a class="btn btn--ghost" href="contact.html?want=call#start">Book a call</a>
@@ -2648,7 +2654,7 @@ home = """
 <section class="section band-teal hp-packages" id="packages">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Where to start</span>
+      <span class="eyebrow">Your options</span>
       <h2>Three Ways to Start</h2>
       <p class="lede" style="margin-top:18px">Pick the one that fits where you are today.</p>
     </div>
@@ -2657,28 +2663,28 @@ home = """
         <svg class="who-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="8" width="28" height="34" rx="4" class="s"/><path d="M18 5h12v6H18z" class="s"/><path d="M16 22h16M16 29h10" class="s t"/><path d="M27 37l4 4 8-9" class="a"/></svg>
         <span class="card__tag">Get a plan</span>
         <h3>AI Business Audit</h3>
-        <p class="hp-pk__for">Not sure what you need yet.</p>
-        <p>One call about how your business runs, then a written report and a 90-day plan. It goes deeper than the free check, and the fee comes off your package if you go ahead within 30 days.</p>
+        <p class="hp-pk__for">Not sure what you need yet?</p>
+        <p>One call about how your business runs, then a written report and a 90-day plan. It goes deeper than the free check. The fee comes off your package if you go ahead within 30 days.</p>
         <div class="w-links"><a class="card__link" href="contact.html?want=audit#start">Book an audit <span class="arrow">&rarr;</span></a><a class="w-sub w-sub--card" href="services.html#faq-audit">How it works</a></div>
       </article>
       <article class="card hp-pk">
         <svg class="who-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6l18 9-18 9-18-9z" class="s"/><path d="M6 24l18 9 18-9" class="s t"/><path d="M6 33l18 9 18-9" class="a"/></svg>
         <span class="card__tag">Get it built</span>
-        <h3>A Package</h3>
-        <p class="hp-pk__for">Ready for a website and the systems around it.</p>
+        <h3>Website Package</h3>
+        <p class="hp-pk__for">Ready for a website and the AI tools that work with it?</p>
         <ul class="w-pk">
           <li><a href="services.html#pk-starter"><b>Starter</b><span>Get found</span></a></li>
           <li><a href="services.html#pk-standard"><b>Standard</b><span>Get leads</span></a></li>
           <li><a href="services.html#pk-premium"><b>Premium</b><span>Get booked</span></a></li>
         </ul>
-        <a class="card__link" href="services.html">Compare the packages <span class="arrow">&rarr;</span></a>
+        <a class="card__link" href="services.html">What's in each <span class="arrow">&rarr;</span></a>
       </article>
       <article class="card hp-pk">
         <svg class="who-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17" class="s"/><path d="M27 11l-10 15h8l-4 11 12-16h-8l3-10z" class="af"/></svg>
         <span class="card__tag">Get one fix</span>
         <h3>AI Quick Win</h3>
-        <p class="hp-pk__for">Already have a website you like.</p>
-        <p>We set up one system that handles one thing that eats your week, in about two weeks. Training included.</p>
+        <p class="hp-pk__for">Already have a website you like?</p>
+        <p>Pick the one task that eats your week, and we set up a system that handles it in about two weeks. Training included.</p>
         <a class="card__link" href="services.html#quickwin">Pick my Quick Win <span class="arrow">&rarr;</span></a>
       </article>
     </div>
