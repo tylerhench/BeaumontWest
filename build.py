@@ -747,6 +747,21 @@ input:not([type=checkbox]):not([type=radio]):focus-visible,.field input:focus-vi
 .foot a[href^="mailto:"],.foot a[href^="tel:"]{border-bottom:1.5px solid var(--coral);padding-bottom:2px}
 .foot a[href^="mailto:"]:hover,.foot a[href^="tel:"]:hover{text-decoration:none;border-bottom-color:var(--peach)}
 .foot__blurb{margin:22px 0 0;font-size:18px;color:rgba(253,240,220,.78);max-width:38ch}
+.foot__base a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(253,240,220,.4)}
+.foot__base a:hover{border-bottom-color:var(--peach)}
+.formnote a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+.legal__date{margin:14px 0 0;font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-mid)}
+.legal > *{max-width:760px}
+.legal h2{font-size:clamp(22px,2.2vw,27px);margin:clamp(34px,3.6vw,44px) 0 12px}
+.legal h2:first-child{margin-top:0}
+.legal p,.legal li{font-size:clamp(17px,1.3vw,18.5px);line-height:1.65;color:var(--teal-mid)}
+.legal p{margin:0 0 14px}
+.legal b{color:var(--teal);font-weight:600}
+.legal ul{margin:0 0 14px;padding-left:22px}
+.legal li{margin-bottom:8px}
+.legal li::marker{color:var(--coral)}
+.legal a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+.legal a:hover{color:var(--teal-deep)}
 .foot__base{margin-top:46px;padding-top:22px;border-top:1px solid rgba(253,240,220,.2);
   display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;
   font-size:15px;color:rgba(253,240,220,.62);font-family:var(--display)}
@@ -2282,7 +2297,7 @@ FOOTER = """<footer class="foot">
       </div>
     </div>
     <div class="foot__base">
-      <span>© 2026 Beaumont West Solutions</span>
+      <span>© 2026 Beaumont West Solutions · <a href="privacy.html">Privacy</a></span>
       <span>Replies within two business days</span>
     </div>
   </div>
@@ -2344,7 +2359,7 @@ CHECK_REQUEST = r"""<section class="section check" id="check">
             </div>
           </div>
           <button class="btn btn--primary" type="submit">Request my free check <span class="arrow">&rarr;</span></button>
-          <p class="formnote">We'll only use this to send your report. No list, no newsletter.</p>
+          <p class="formnote">We'll only use this to send your report. No list, no newsletter. <a href="privacy.html">Privacy policy</a></p>
         </form>
       </div>
 
@@ -2432,7 +2447,7 @@ CHECK_AUTO = r"""<section class="section check" id="check">
         </div>
         <div class="cf-turnstile" data-sitekey="__TURNSTILE_SITEKEY__" data-size="flexible" data-theme="light"></div>
         <button class="btn btn--primary" type="submit" id="ac-run">Run my free check <span class="arrow">&rarr;</span></button>
-        <p class="formnote" id="ac-msg">We'll only use your email to follow up on your report. No list, no newsletter.</p>
+        <p class="formnote"><span id="ac-msg">We'll only use your email to follow up on your report. No list, no newsletter.</span> <a href="privacy.html">Privacy policy</a></p>
       </form>
 
       <div class="card card--dark check__report reveal" id="acreport" aria-live="polite">
@@ -3222,7 +3237,7 @@ contact = """
         <div class="btn-row" style="margin-top:4px">
           <button class="btn btn--primary" type="submit">Send it over <span class="arrow">&rarr;</span></button>
         </div>
-        <p class="formnote">We'll only use this to reply to you. No list, no newsletter, no sharing.</p>
+        <p class="formnote">We'll only use this to reply to you. No list, no newsletter, no sharing. <a href="privacy.html">Privacy policy</a></p>
       </form>
     </div>
 
@@ -3251,6 +3266,116 @@ contact = """
 %s
 """ % RIDGE_FOOT
 
+
+# ==========================================================================
+#  PRIVACY
+# ==========================================================================
+privacy = """
+<section class="hero hero--lite">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__in">
+    <div class="head" style="margin-bottom:0">
+      <span class="eyebrow">Privacy</span>
+      <h1 style="font-size:clamp(34px,4.6vw,56px)">Privacy Policy</h1>
+      <p class="lede" style="margin-top:20px">What we collect when you use this site, why, who else handles it,
+      and how to have it deleted. Plain English, no surprises.</p>
+      <p class="legal__date">Last updated December 2, 2026</p>
+    </div>
+  </div>
+</section>
+
+<section class="section band-paper" style="padding-top:clamp(28px,3.5vw,44px)">
+  <div class="wrap legal">
+
+    <h2>Who We Are</h2>
+    <p>Beaumont West Solutions builds websites and AI tools for contractors and home service businesses.
+    Questions about this policy, or about your information, go to
+    <a href="mailto:info@beaumontwest.com">info@beaumontwest.com</a>.</p>
+
+    <h2>What We Collect</h2>
+    <p><b>What you type into our forms.</b></p>
+    <ul>
+      <li><b>Contact form:</b> your name, business name, email, phone number if you add one, the package
+      you're interested in, and anything else you choose to tell us about your business.</li>
+      <li><b>Free website check:</b> your business name, town or city, website address, your answers about
+      reply speed and review replies, your first name and email.</li>
+      <li><b>Demo mock-up offer:</b> your business name, first name and email.</li>
+    </ul>
+    <p><b>What's collected automatically.</b> Cloudflare, which hosts this site, counts page visits with
+    its Web Analytics. It doesn't use cookies and doesn't build a profile of you. Like any web host, Cloudflare
+    also sees technical details such as your IP address and browser type, to deliver pages and block
+    attacks.</p>
+    <p>We don't use advertising cookies, tracking pixels or retargeting.</p>
+
+    <h2>How We Use It</h2>
+    <ul>
+      <li>To reply to you, and to follow up on what you asked about.</li>
+      <li>To run your free website check and email you the report.</li>
+      <li>To prepare a mock-up, quote or audit you asked for.</li>
+      <li>To provide the work, if you become a client.</li>
+    </ul>
+    <p>No mailing list, no newsletter. We don't sell your information, and we don't share it with anyone
+    for their own marketing.</p>
+
+    <h2>Who Else Handles It</h2>
+    <p>A few services help run this site. They process information for us, not for themselves:</p>
+    <ul>
+      <li><b>Web3Forms</b> delivers our form messages to our inbox.
+      (<a href="https://web3forms.com/privacy">Their privacy policy</a>)</li>
+      <li><b>Cloudflare</b> hosts the site, protects it, counts visits, and runs the spam check on the free
+      website check form. (<a href="https://www.cloudflare.com/privacypolicy/">Their privacy policy</a>)</li>
+      <li><b>Google</b> looks up your business's public Google listing and tests your website's speed when
+      you run the free check. Google Fonts supplies the site's lettering, so your browser connects to Google
+      to load it. (<a href="https://policies.google.com/privacy">Their privacy policy</a>)</li>
+      <li><b>Our email and business tools</b>, where we keep track of inquiries and clients.</li>
+    </ul>
+    <p>Only Beaumont West reads your messages and lead details. We'd also share information if the law
+    required it.</p>
+
+    <h2>How Long We Keep It</h2>
+    <p>We keep your information until you ask us to delete it, or until we no longer need it. If you become
+    a client, we keep your records for as long as we work together, and afterwards for as long as we need them
+    for billing, taxes or the law.</p>
+
+    <h2>Your Choices</h2>
+    <p>Email <a href="mailto:info@beaumontwest.com">info@beaumontwest.com</a> any time to:</p>
+    <ul>
+      <li>see what we have about you,</li>
+      <li>correct it,</li>
+      <li>delete it,</li>
+      <li>or stop hearing from us.</li>
+    </ul>
+    <p>We'll do it within 30 days and confirm by email. You'll never be treated differently for asking.</p>
+
+    <h2>Texts and Calls</h2>
+    <p>If you give us your phone number, we'll only use it to reply about your inquiry or your project. We
+    don't send marketing texts.</p>
+
+    <h2>Your Business's Customers</h2>
+    <p>The tools we build for clients, like chat assistants and review replies, handle those businesses'
+    own customers' information. That information belongs to the client, and we handle it only to run the
+    tools they asked for. This policy covers this website; our client agreements cover client tools.</p>
+
+    <h2>Security</h2>
+    <p>The site only runs over a secure (HTTPS) connection, and we keep access to inquiries limited to us. No
+    system is perfectly secure, but we take reasonable care to protect what you send.</p>
+
+    <h2>Do Not Track</h2>
+    <p>We don't track you across other websites, so browser "Do Not Track" and Global Privacy Control
+    signals don't change how this site works.</p>
+
+    <h2>Children</h2>
+    <p>This site is for businesses. It isn't meant for children under 13, and we don't knowingly collect
+    their information.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, we'll update it here and change the date at the top.</p>
+  </div>
+</section>
+
+%s
+""" % RIDGE_FOOT
+
 # ==========================================================================
 PAGES = [
  ("index.html","Websites and AI for Service Businesses | Beaumont West Solutions",
@@ -3259,6 +3384,8 @@ PAGES = [
   "Starter, Standard and Premium, from $1,200 plus a monthly plan from $59. Typically live in two to four weeks.", services),
  ("contact.html","Contact | Beaumont West Solutions",
   "Pick a package, book a call or ask a question. You'll hear back within two business days, from a person.", contact),
+ ("privacy.html","Privacy Policy | Beaumont West Solutions",
+  "What Beaumont West collects through this website, why, who else handles it, and how to have it deleted.", privacy),
 ]
 
 os.makedirs(OUT, exist_ok=True)

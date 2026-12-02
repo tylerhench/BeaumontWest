@@ -8,6 +8,7 @@ build.py        Generates every page. All copy, styles and scripts live here.
 index.html      Home (generated)
 services.html   Packages (generated)
 contact.html    Contact (generated)
+privacy.html    Privacy policy (generated)
 sitemap.xml     Sitemap (generated)
 _headers        Security headers Cloudflare adds to every page (generated)
 assets/         Logos, favicons, social image and the logo usage guide
@@ -19,8 +20,8 @@ Edit `build.py`, then run:
 python3 build.py
 ```
 
-It rewrites `index.html`, `services.html`, `contact.html`, `sitemap.xml` and `_headers`
-next to it. To preview changes without touching the live pages, build into another folder:
+It rewrites `index.html`, `services.html`, `contact.html`, `privacy.html`, `sitemap.xml`
+and `_headers` next to it. To preview changes without touching the live pages, build into another folder:
 
 ```
 BWS_OUT=mockups python3 build.py
@@ -43,7 +44,11 @@ review replies, notes to estimate), the free website check, About.
 **Packages:** Starter, Standard and Premium, the price banner, How it works,
 AI Quick Win, billing terms, a demo strip, FAQ.
 
-**Contact:** request form (start a package, book a call or ask a question).
+**Contact:** request form (start a package, book a call, book an audit or ask a question).
+
+**Privacy:** the privacy policy, linked from every footer and under each form. If you add a
+form, a new outside service or start texting leads, update it in `build.py` and change the
+"Last updated" date.
 
 ## The Harbor Line demo
 
